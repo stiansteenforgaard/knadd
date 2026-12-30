@@ -1,0 +1,6 @@
+KNADD
+
+Mappa er hele spillet. Legg den på en vanlig nettadresse med https, for eksempel GitHub Pages eller Netlify, og åpne adressen i Safari.
+Spillet trenger ingen konto og ingen server. Lagringen ligger på enheten.
+På iPhone og iPad: trykk på Del og velg «Legg til på Hjem-skjerm».
+Uten nett: åpne menyen i spillet, trykk på «Nedlasting og flytting», og velg «Last ned alt».
