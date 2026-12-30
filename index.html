@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<title>KNADD</title>
+<meta name="description" content="Et eventyr i leire. Du styrer Dott gjennom over sytti steder, løser femti gåter og leter etter en sang som er blitt borte.">
+<meta property="og:title" content="KNADD">
+<meta property="og:description" content="Et eventyr i leire. Du styrer Dott gjennom over sytti steder, løser femti gåter og leter etter en sang som er blitt borte.">
+<meta property="og:image" content="ikon512.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="ikon192.png">
+<link rel="apple-touch-icon" href="ikon180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="KNADD">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script>window.KNADD_APP=1</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#160a13">
+<link rel="preload" as="image" href="assets/ui/klump.webp">
+<link rel="stylesheet" href="css/knadd.css">
+</head>
+<body>
+<div id="spill">
+  <canvas id="bilde" aria-label="Spillet KNADD"></canvas>
+  <div class="lag" id="ring" aria-hidden="true"></div>
+  <div class="lag" id="lag" style="pointer-events:none">
+    <div id="navn" hidden></div>
+    <div id="tekst" role="status" aria-live="polite"></div>
+    <div id="ting"></div>
+    <div id="knott"></div>
+    <button class="knapp" id="bmeny" aria-label="Meny" hidden><img src="assets/ui/u_meny.webp" alt=""></button>
+    <button class="knapp" id="bhint" aria-label="Pæra" hidden><img src="assets/ui/u_hint.webp" alt=""></button>
+    <button class="knapp" id="btilbake" aria-label="Tilbake" hidden><img src="assets/ui/u_tilbake.webp" alt=""></button>
+    <button class="knapp" id="bhopp" aria-label="Hopp over" hidden><img src="assets/ui/u_hopp.webp" alt=""></button>
+    <div id="stikke" hidden aria-hidden="true"><i></i></div>
+    <div id="verkt" hidden></div>
+    <div id="regler" hidden></div>
+    <div id="valg" hidden></div>
+    <div id="vent" hidden>Henter leire …</div>
+  </div>
+  <div id="rulle" hidden><div>
+    <h2>KNADD</h2>
+    <p>Et eventyr i plastelina</p>
+    <h2>På scenen</h2>
+    <p>Dott</p><p>Knadd</p><p>Tut</p><p>Arne</p><p>Baron Kjevle</p><p>Koret</p><p>De ni i veggen</p><p>Fru Glasur</p><p>Presis</p><p>Trine med trallen</p><p>Lånesen</p><p>Kvist og Kvast</p><p>Nøste</p><p>Flaks</p><p>Mor Mose</p><p>Kaptein Kork</p><p>Frøken Skall</p><p>Halvor</p><p>Gjær</p><p>Fru Såpe</p><p>Stempel</p><p>Lola Lakris</p><p>Skorstein</p><p>Kikk</p><p>Snømann</p><p>Jøkul</p><p>Bjørnen</p><p>Formann Murstein</p><p>Ambolt</p><p>Åre</p><p>Ekko</p><p>De tre uferdige</p><p>Herr Skål</p><p>Glo, Husk og Skrøne</p><p>Stemmen i røret</p><p>Berit</p><p>Femti knøtter</p>
+    <div id="rforbi"></div>
+    <div id="rmerker"></div>
+    <h2>I lyspæra</h2>
+    <p id="rklyper"></p>
+    <h2>Laget av</h2>
+    <p>Claude står bak figurer, steder, musikk, gåter og kode.</p>
+    <h2>Verktøy</h2>
+    <p>Leira er modellert i Blender og går i tolv bilder i sekundet.</p>
+    <p>Verden tegnes med three.js (MIT-lisens) og pakkes ut med fflate (MIT-lisens).</p>
+    <p>Banjo, krukke, kazoo, sag, munnharpe og skrot er regnet ut fra bunnen av. Blåserne kommer fra FluidR3 GM av Frank Wen.</p>
+    <p>Alle stemmene er én og samme stemme, forkledd. Den heter Piper og har lært norsk av opptak fra Nasjonalbiblioteket (CC0).</p>
+    <p>Skriften heter Grandstander og er tegnet av Tyler Finck.</p>
+    <h2>Takk til</h2>
+    <p>The Neverhood, som viste at tre tonn leire holder til et helt spill.</p>
+    <h2>Ingen kjevler ble skadet</h2>
+    <p>Én ble litt tung å snu.</p>
+  </div></div>
+  <div id="start" hidden><div class="knapper"></div></div>
+  <div id="meny" hidden>
+    <div class="ark">
+      <div id="mhoved" style="display:contents">
+        <h1>Pause</h1>
+        <button class="leire" id="mfort">Spill videre</button>
+        <div class="rad"><button class="leire to" id="mlydb">Lyd</button><button class="leire to" id="mtekstb">Tekst</button></div>
+        <div class="rad"><button class="leire to" id="mhj">Slik spiller du</button><button class="leire to" id="momk">Om spillet</button></div>
+        <div class="rad"><button class="leire to" id="mfull">Fullskjerm</button><button class="leire tre" id="mtittel">Til forsiden</button></div>
+      </div>
+      <div id="mlydark" hidden>
+        <h1>Lyd</h1>
+        <div class="skyv" data-k="m" role="group" aria-label="Musikk"><span>Musikk</span></div>
+        <div class="skyv" data-k="s" role="group" aria-label="Lydeffekter"><span>Lydeffekter</span></div>
+        <div class="skyv" data-k="v" role="group" aria-label="Stemmer"><span>Stemmer</span></div>
+        <div class="maaler" aria-hidden="true"><i id="maal"></i></div>
+        <div class="rad"><button class="leire to" id="msprak">Figurene snakker norsk</button><button class="leire to" id="mprov">Prøv lyden</button></div>
+        <p id="lydhjelp">Beveger streken seg uten at du hører noe, er lyden på enheten skrudd ned.</p>
+        <div class="rad"><button class="leire to" id="mlyd">Skru av lyd</button><button class="leire mtilb">Tilbake</button></div>
+      </div>
+      <div id="mtekstark" hidden>
+        <h1>Tekst</h1>
+        <div class="rad tre3" id="mstr" role="group" aria-label="Størrelse på teksten"></div>
+        <button class="leire to" id="mtempo">Teksten går av seg selv</button>
+        <div id="tprove" aria-hidden="true"><b>Dott</b><span></span></div>
+        <button class="leire mtilb">Tilbake</button>
+      </div>
+      <div id="mom" hidden>
+        <h1>Om KNADD</h1>
+        <p>Laget av Claude, inspirert av The Neverhood fra 1996. Verden, figurer, musikk og gåter er nye.</p>
+        <p>Modellert i Blender, tegnet med three.js og fflate (MIT-lisens). Noen av instrumentene kommer fra FluidR3 GM av Frank Wen, resten er laget til spillet. Alle stemmene kommer fra Piper, som har lært norsk av opptak fra Nasjonalbiblioteket (CC0). Skrift: Grandstander av Tyler Finck.</p>
+        <button class="leire mtilb">Tilbake</button>
+      </div>
+    </div>
+  </div>
+  <div id="last"><div class="midt">
+    <div class="navn" aria-label="KNADD"><i>K</i><i>N</i><i>A</i><i>D</i><i>D</i></div>
+    <div class="strek" id="strek"><i id="klumpen" role="img" aria-label="En leireklump som blir til noen"></i></div>
+    <button class="leire" id="blas" hidden>Trykk for å begynne</button>
+    <div id="lasttekst">Varmer opp leira</div>
+  </div></div>
+</div>
+<script src="js/three.js"></script>
+<script src="js/motor.js"></script><script src="js/kunst.js"></script>
+<script src="js/leire.js"></script>
+<script src="js/lyd.js"></script>
+<script src="js/takt.js"></script><script src="js/klang.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/spill.js"></script>
+<script src="js/folk.js"></script>
+<script src="js/nivaa.js"></script>
+<script src="js/brett.js"></script>
+<script src="js/lek1.js"></script>
+<script src="js/lek2.js"></script>
+<script src="js/lek3.js"></script>
+<script src="js/lek4.js"></script>
+<script src="js/lek5.js"></script>
+<script src="js/lek6.js"></script>
+<script src="js/lek7.js"></script>
+<script src="js/lek8.js"></script>
+<script src="js/gaater.js"></script>
+<script src="js/scener.js"></script>
+<script src="js/tron.js"></script>
+<script src="js/land.js"></script>
+<script src="js/land1.js"></script>
+<script src="js/land2.js"></script>
+<script src="js/land3.js"></script>
+<script src="js/land4.js"></script>
+<script src="js/land5.js"></script>
+<script src="js/land6.js"></script>
+<script src="js/land7.js"></script>
+<script src="js/gjester.js"></script>
+<script src="js/liv.js"></script>
+<script src="js/regi.js"></script>
+<script src="js/herdet.js"></script>
+<script src="js/vers.js"></script>
+<script src="js/nummer.js"></script>
+<script src="js/lune.js"></script>
+<script src="js/ting.js"></script>
+<script src="js/under.js"></script>
+<script src="js/under2.js"></script>
+<script src="js/folger.js"></script>
+<script src="js/merke.js"></script>
+<script src="js/ser.js"></script>
+<script src="js/paereord.js"></script>
+<script src="js/paere.js"></script>
+<script src="js/paerehjem.js"></script>
+<script src="js/teater.js"></script>
+<script src="js/bom.js"></script>
+<script src="js/ror.js"></script><script src="js/kropp.js"></script>
+<script src="js/former.js"></script><script src="js/innkomst.js"></script><script src="js/bakside.js"></script>
+<script src="js/farge.js"></script>
+<script src="js/stille.js"></script>
+<script src="js/start.js"></script>
+<script src="js/film.js"></script>
+<script src="js/knott.js"></script>
+<script src="js/main.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

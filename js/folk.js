@@ -1,0 +1,48 @@
+// KNADD: everybody Dott can meet, and everything he can carry.
+'use strict';
+// name, colour of the name, voice, number of voice clips
+Object.assign(FOLK, {
+  tut: ['Tut', '#ffc53d', 's_tut', 6], arne: ['Arne', '#ffb0c0', 'a_s', 4], kj: ['Baron Kjevle', '#e6bcff', 'k_s', 4], knadd: ['Knadd', '#ffd27a', 'kn_s', 4],
+  presis: ['Presis', '#ff9d9d', 'pr_s', 4], trine: ['Trine', '#ffd23f', 'tr_s', 3], laan: ['Lånesen', '#c9e8a0', 'la_s', 4], kvist: ['Kvist', '#e6c08a', 'kv_s', 4], kvast: ['Kvast', '#d6e07a', 'ka_s', 4], noste: ['Nøste', '#ff8fc0', 'no_s', 4], flaks: ['Flaks', '#8fd0ff', 'fl_s', 4], mose: ['Mor Mose', '#b9e08a', 'mo_s', 4], frosk: ['Froskene', '#a6e06a', 'fr_s', 3],
+  kork: ['Kaptein Kork', '#ffc08a', 'ko_s', 4], skall: ['Frøken Skall', '#9ff0e0', 'sk_s', 4], halvor: ['Halvor', '#a8c4ff', 'ha_s', 4], fisk: ['Fisken', '#a8dcff', 'fr_s', 3],
+  gjaer: ['Gjær', '#fbe6b8', 'gj_s', 4], saape: ['Fru Såpe', '#ffb0e0', 'sa_s', 4], stempel: ['Stempel', '#e0b080', 'st_s', 4], lola: ['Lola Lakris', '#ff7f9f', 'lo_s', 4], katt: ['Skorstein', '#ffd84f', 'kt_s', 4], radioen: ['Radioen', '#ffe6a8', 'st_s', 4],
+  kikk: ['Kikk', '#c0b0ff', 'ki_s', 4], sno: ['Snømann', '#e8f4ff', 'sn_s', 4], jokul: ['Jøkul', '#a8ecff', 'jo_s', 4], bjorn: ['Bjørnen', '#d6a878', 'bj_s', 3],
+  murstein: ['Formann Murstein', '#ff9a72', 'mu_s', 4], ambolt: ['Ambolt', '#a8b4d8', 'am_s', 4], aare: ['Åre', '#8fe0c0', 'aa_s', 4], ekko: ['Ekko', '#9ab0ff', 'ek_s', 4], rot: ['Røttene', '#d8b08a', 'mo_s', 4], brev: ['Brevet', '#f3e6c8', null, 0], ulv: ['Ulven', '#b8b0c8', null, 0], geit: ['Geita', '#f0e6d8', null, 0], kaal: ['Kålen', '#a8d07a', null, 0], troll: ['Trollene', '#8ac0a0', null, 0], knotter: ['Knøttene', '#ffd06a', null, 0],
+  troll1: ['Trollet', '#8ac0a0', null, 0], troll2: ['Lilletrollet', '#a8d8c0', null, 0], safe: ['Safen', '#b8d4e8', null, 0], krukke: ['Krukka', '#f3dcb0', null, 0],
+  uf0: ['Den lubne', '#dcb48c', 'uf_s', 4], uf1: ['Den lange', '#e0b0a0', 'uf_s', 4], uf2: ['Den lille', '#f0d8b4', 'uf_s', 4],
+  nb_w: ['Anslag', '#f0c26a', null, 0], nb_y: ['Sting', '#ff9a8a', null, 0], nb_b: ['Sprett', '#a8dcff', null, 0], nb_f: ['Fru Strøk', '#c9a6e8', null, 0], nb_t: ['Skoene', '#ffb0cc', null, 0], nb_u: ['Herr Slagverk', '#8fe0d6', null, 0], nb_o: ['Barten', '#a8c0f0', null, 0], nb_k: ['Kannestad', '#cfe08a', null, 0], nb_v: ['Fru Trost', '#ffc08a', null, 0], nb_s: ['Esken', '#f7dcea', null, 0],
+  skaal: ['Herr Skål', '#f0f4ff', 'he_s', 4], glasur: ['Fru Glasur', '#ffffff', 'gl_s', 5],
+});
+for (const n in FOLK) FARGE[FOLK[n][0]] = FOLK[n][1]; FARGE['Fru Glasur i radioen'] = '#ffffff';
+Object.assign(TING, {
+  kule: 'En dørknott. Et sted står det en dør og savner den.',
+  note: 'Seglet med noten på nynner når det tror at jeg ikke hører etter.',
+  maane: 'Et segl med en måne på, kjølig som baksiden av en pute.',
+  oye: 'Et segl med et øye på. Det blunker hver gang jeg blunker. Derfor har ingen av oss sett den andre gjøre det.',
+  tommel: 'Tommelen til Knadd. Den er varm, og den vil hjem.',
+  medalje: 'En medalje av leire der det står FLAT. Er det noe jeg har vunnet, eller noe jeg er?',
+  daase: 'Spilledåsen til Knadd husker linjene jeg har funnet, også når jeg tenker på noe annet.',
+  lykt: 'Lykta lyser av seg selv og lukter honning. Aldri har jeg vært så populær blant ildfluer.',
+  ore: 'Øret til Mor Mose. Skal jeg hviske noe i det, må det være noe pent. Jeg kommer ikke på noe.',
+  nese: 'Nesa til Mor Mose snufser i lomma mi, så nå vet den hva jeg spiste i går.',
+  briller: 'Brillene til Mor Mose. Med dem ser jeg alt fingrene mine har gjort.',
+  paere: 'En lyspære til fyret. Jeg går som om gulvet sov.',
+  hjelm: 'Inni dykkerhjelmen blir stemmen min viktig.',
+  tau: 'Et langt tau til ting som gjerne vil av sted.',
+  konkylie: 'En konkylie. Jeg kan rope i den, og havet kan rope tilbake.',
+  pepper: 'Pepper. Jeg holder pusten.',
+  trompet: 'En trompet med bulk, og bulken er i B-dur.',
+  drops: 'Drops av lakris og honning. De er til Lola. De fleste.',
+  kakao: 'En termos med varm kakao til noen som er kaldere enn meg. Hvem skulle det være?',
+  skjerf: 'Elleve meter skjerf, til en hals jeg ikke har sett enden på ennå.',
+  ved: 'Et fang ved. Den vil gjerne brenne litt.',
+  isnokkel: 'En nøkkel av is. Den blir kortere.',
+  fisk: 'En fisk. Nå lukter jeg som en drøm. For en bjørn.',
+  hakke: 'En varm hakke med navnet mitt på, stavet riktig. Begge t-ene er med.',
+  hansker: 'Gule hansker. Knadd brukte dem én gang.',
+  munner: 'Tre munner i en pose. De hvisker sammen, og når jeg løfter på posen, slutter de.',
+  lapp: 'En hentelapp. «Én pakke til teatret. Tung og lav.»',
+  billett: 'En billett så flat at jeg må lete etter den i lomma hver gang.',
+  basslinje: 'En sammenrullet basslinje som brummer mot magen min, så nå er vi to som er sultne.',
+  bok: 'En bok uten slutt.',
+});

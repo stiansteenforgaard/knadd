@@ -1,0 +1,80 @@
+// KNADD: what went wrong. It is shown on the left while the names go by on the right.
+'use strict';
+(function () {
+  // the names take the right side of the picture, so everybody stands a little to the left
+  const bilde = (x, y, z, h, o = {}) => klipp(x + h * K.css.w / K.css.h * (K.css.w / K.css.h < 1.64 ? .15 : .19), y, z, h, { p: .05, tz: 1.04, rate: .05, w: 1, ...o });
+  const HIMMEL = [['#8fd0e0', '#a8c84e'], ['#f2b24e', '#c8443a'], ['#5a4aa8', '#7a9ae0'], ['#f4a6c0', '#8a5ab0'], ['#2c2a66', '#3f7a5a'], ['#7ec8e8', '#e8ab3c'], ['#ffb27a', '#a8324a']];
+  // a painted sky on two sticks. It ends where the picture was meant to end
+  const duk = (s, i) => {
+    if (s.duk) K.kast(s.duk); const [a, b] = HIMMEL[i % HIMMEL.length], k = K.klump(a, { pr: 1.2, ru: .85 }); k.boks(0, 0, 0, 5.8, .07, 3.5, .03).f(b, { ru: .9 }).kule(-1.7, -.03, -1.75, 2.1, .06, 1.1).kule(1.5, -.05, -1.85, 2.2, .06, 1.5);
+    if (i % 7 === 4) { k.f('#ffe9a8', { em: .5 }).kule(-1.5, -.06, .9, .4, .06, .4); for (let q = 0; q < 14; q++) k.f('#fff3c8', { em: .6 }).kule(-2.6 + (q * 1.37 % 5.2), -.06, -.2 + (q * .83 % 1.7), .045, .04, .045, { n: 6 }); } else { k.f('hvit', { ru: .9 }); for (const [x, z, r] of [[-1.5, .9, .3], [1.0, 1.15, .24]]) k.kule(x, -.05, z, r * 1.5, .07, r).kule(x + r, -.06, z - r * .2, r, .07, r * .7).kule(x - r, -.06, z - r * .25, r * .9, .07, r * .6); }
+    k.f('#8a5a34', { ru: .9 }); for (const x of [-2.96, 2.96]) k.ror([[x, .02, 1.95], [x, .04, 0], [x, .02, -1.78]], .09); s.duk = k.mesh(K.dyn); s.duk.position.set(0, 1.55, 1.8);
+  };
+  // The board with the stick on it. It is the only one in the room who always remembers what to say
+  const slaa = async (s, nr, x, y, z, h, o = {}) => {
+    const g = new T.Group(), q = h * .30, k = K.klump('#33283e', { pr: .9, ru: .75 }); k.boks(0, 0, 0, 1.6, .12, 1.1, .05).f('#f7efe0', { ru: .9 }).tekst('KNADD', 0, -.08, .22, .30, { pl: 'xz', r: .026 }).tekst(String(nr), 0, -.08, -.26, .40, { pl: 'xz', r: .034 }); k.mesh(g);
+    const p = new T.Group(), w = K.klump('#33283e', { pr: .8, ru: .75 }); w.boks(.8, 0, .12, 1.6, .13, .22, .04).f('#f7efe0', { ru: .9 }); for (let i = 0; i < 4; i++) w.boks(.22 + i * .40, -.01, .12, .17, .13, .225, .02); w.mesh(p); p.position.set(-.8, 0, .56); g.add(p); K.dyn.add(g); g.scale.setScalar(q); const X = x + (o.dx ?? .2) * h, Y = y - h * .55, Z = z - h * .10; g.position.set(X, Y, Z); g.rotation.y = .05; p.rotation.y = -.55; g.skygge = false;
+    await K.wait(o.foer ?? .55); await K.tween(.17, t => p.rotation.y = -.55 * (1 - t)); Lyd.play('s_st_papp0', { vol: .9, rate: 1.5 }); Lyd.fx('klapp', .8); K.shake(3); await K.wait(.18); K.tween(.34, t => { g.position.z = Z - t * t * h; g.rotation.y = .05 + t * .5; }).then(() => K.kast(g));
+  };
+  const inn = (s, L) => { for (const f of s.bom || []) f.bort(); K.actors = K.actors.filter(a => !(s.bom || []).includes(a)); s.bom = []; s.folk = {}; for (const [n, c, x, y, sc, yaw] of L) { const f = F_(c, x, y, sc || 1, 0, yaw || 0); f.laas = 1; s.bom.push(f); if (!s.folk[n]) s.folk[n] = f; } return s.bom; };
+  const dott = (x, y, o = {}) => { const d = K.dott; Object.assign(d, { x, y, z: 0, vis: true, alpha: 1, dx: 0, dy: 0, rot: 0, pitch: 0, scale: .9, path: null, vil: null, tint: null, stiv: 0, ...o }); d.yaw = d.lyaw = o.yaw || 0; d.stand(); d.husk(); if (!K.actors.includes(d)) K.actors.push(d); return d; }, uten = () => { K.dott.vis = false; };
+
+  const TAKE = [
+    // Tut has been ready since yesterday
+    async s => { uten(); const [t] = inn(s, [['tut', 'tut_idle', 0, .35, 1.05]]); duk(s, 0); bilde(0, .7, 1.45, 3.4); await K.wait(.15); const b = slaa(s, 1, 0, .7, 1.45, 3.4, { foer: 1.7 }); await K.prat('tut: Nå begynner det!'); await b; t.set('tut_lytt'); await K.wait(.9); await K.prat('tut: Var jeg for tidlig?'); dott(-1.25, .3, { yaw: .5 }); K.dott.vis = false; await K.prat('Du kom i går.'); await K.wait(.4); },
+    // The Baron does not do small entrances
+    async s => {
+      inn(s, []); const d = dott(-.55, .4); duk(s, 1); const x_ = K.klump('hvit', { ru: 1 }); x_.ror([[-.2, -.14, 0], [.2, .14, 0]], .035).ror([[-.2, .14, 0], [.2, -.14, 0]], .035); const kryss = x_.mesh(K.dyn); kryss.position.set(.35, -.25, .03); bilde(0, .7, 1.5, 4.2); await slaa(s, 31, 0, .7, 1.5, 4.2, { dx: .1 }); d.set('show', { loop: false }); await K.wait(.8); Lyd.fx('rull', .9); const [k] = inn(s, [['kj', 'kj_rull', -6.4, -.35, .78]]); K.actors.push(d); let sagt = 0;
+      await K.tween(.95, t => { k.x = -6.4 + t * 14; if (t > .42 && !sagt) { sagt = 1; d.set('scared', { loop: false }); } }); k.vis = false; Lyd.fx('dunk'); K.shake(22); await K.wait(.35); Lyd.fx('klirr', .8); await K.wait(.3); Lyd.fx('dunk', .5); await K.wait(.7); await K.prat('kj: Kunngjøring! Det var med vilje!');
+      const r = K.klump('gull', { me: .5, ru: .3 }).ror(sirkel(.26, 18), .07, { lukk: true }).mesh(K.dyn); await K.tween(1.3, t => { const e = 1 - (1 - t) * (1 - t); r.position.set(5 - e * 4.6, .1, .33); r.rotation.set(Math.PI / 2, 0, 0); r.rotation.y = -e * 14; }); await K.tween(.4, t => { r.rotation.x = Math.PI / 2 * (1 - t); r.position.z = .33 - t * .26; }); Lyd.fx('ping2', .4); d.mot(r.position); await K.wait(.6); d.mot({ x: d.x, y: -9 }); await K.prat('Krysset hans er her.'); await K.wait(.4); K.kast(r); K.kast(kryss);
+    },
+    // Arne has read his part many times
+    async s => { uten(); const [a] = inn(s, [['arne', 'arne_vat', 0, .35, 1.05]]); duk(s, 5); bilde(0, .7, 1.35, 3.0); await slaa(s, 8, 0, .7, 1.35, 3.0); await K.wait(1.3); await K.prat('arne: Jeg har glemt hva jeg skal si.'); await K.wait(.35); await K.prat('sufl: Det er det du skal si.'); a.set('arne_vat_lytt'); await K.wait(.6); await K.prat('arne: Ja. Men jeg har glemt det på ordentlig.'); await K.wait(.3); await K.prat('sufl: Det er neste replikk.'); a.set('arne_vat_lytt'); await K.wait(1.0); },
+    // Two hundred lamps and one man of snow
+    async s => {
+      uten(); const [f] = inn(s, [['sno', 'sno_idle', 0, .35, 1.0]]); duk(s, 6); bilde(0, .7, 1.35, 3.3); const l = K.klump('#3a3444', { me: .3 }).rull(0, 0, .2, .30, .46).f('#fff0b8', { em: 1 }).kule(0, 0, -.06, .26, .26, .14).mesh(K.dyn); l.position.set(-1.15, .1, 2.35); l.rotation.y = -.6; const p = K.klump('#e8f4ff', { ru: .15, sp: 1 }).kule(0, 0, 0, 1, .72, .05, { n: 22 }).mesh(K.dyn); p.position.set(0, .2, .02); p.scale.setScalar(.01);
+      const sig = async (a, b, sek) => { Lyd.fx('boble', .5); await K.tween(sek, t => { f.z = -lerp(a, b, t); p.scale.set(.5 + b * .75 * t + a * .5, .5 + b * .75 * t + a * .5, 1); }); }; await slaa(s, 2, 0, .7, 1.35, 3.3); await K.wait(.4); await K.prat('sno: Kan vi ta min del først?'); await sig(0, .45, 1.2); await K.prat('sno: Eller veldig fort?'); await sig(.45, 1.0, 1.4); await K.wait(.3); await K.prat('sno: Takk for meg.'); await K.wait(.6); K.kast(l); K.kast(p);
+    },
+    // Standing still is a craft
+    async s => { const [f] = inn(s, [['skaal', 'skaal_idle', .55, .4, 1.0]]), d = dott(-.75, .3); f.stiv = 1; f.stepn = 1e9; duk(s, 3); bilde(0, .7, 1.45, 3.3); await slaa(s, 1, 0, .7, 1.45, 3.3); await K.wait(2.6); d.mot(f); await K.wait(1.1); d.mot({ x: d.x, y: -9 }); await K.wait(.7); await K.prat('Er dette film eller bilde?'); await K.wait(.9); await K.prat('skaal: Man har pause.'); await K.wait(.5); },
+    // They learned each other's lines, to be on the safe side
+    async s => { uten(); const [a, b] = inn(s, [['kvist', 'kvist_idle', -.62, .45, 1.0], ['kvast', 'kvast_idle', .66, .35, 1.0]]); duk(s, 2); bilde(0, .7, 1.25, 3.2); await slaa(s, 14, 0, .7, 1.25, 3.2); await K.wait(.2); await K.prat('kvist: Jeg heter Kvast.', 'kvast: Og jeg heter Kvist.'); a.yaw = .9; b.yaw = -.9; await K.wait(1.1); await K.prat('kvist: Det var riktig i prøvene.', 'kvast: Det var derfor vi byttet.'); await K.wait(.5); },
+    // Somebody very small has found the best seat
+    async s => {
+      uten(); const [g, n] = inn(s, [['glasur', 'glasurk_idle', 0, .4, 1.0], ['kn', 'knott2', .04, .42, .5]]); duk(s, 4); await K.wait(1 / 12); let H = 0; for (let i = 0; i < 40 && !K.skip; i++) { const c = FI[g.k]; H = c && ramme(c, 0).hel || g.hel || 0; if (H) break; await K.wait(1 / 12); } H = (H || 3.4) * g.scale; bilde(0, .7, H - .52, 2.5); n.z = H - .08; n.stepn = 2; const hopp = async h => { Lyd.fx('knott2', .4); await K.tween(.42, t => { n.z = H - .08 + Math.sin(t * Math.PI) * h; }); Lyd.fx('klem2', .2); }; await slaa(s, 77, 0, .7, H - .52, 2.5); await K.wait(.6); await hopp(.22); await K.wait(.35); await hopp(.30); await K.wait(.8); await K.prat('glasur: Det sitter noen på meg.'); await K.wait(1.3); await K.prat('glasur: La den sitte.'); await hopp(.26); await K.wait(.5);
+    },
+    // And this is how it is done
+    async s => {
+      const [k] = inn(s, [['knadd', 'knadd_idle', .75, .75, .84]]), bz = .84, d = dott(-1.75, -.75, { z: bz, scale: .66, stiv: 1 }); duk(s, 0); const b = K.klump('#b9733f', { pr: 1.3 }); b.boks(0, 0, bz - .09, 5.4, .95, .18, .05); for (const x of [-2.4, 2.4]) b.boks(x, 0, (bz - .18) / 2, .2, .7, bz - .18, .04); const bord = b.mesh(K.dyn); bord.position.set(-.3, -.75, 0);
+      d.set('walkR'); d.stepn = 1e9; d.f = 0; d.yaw = d.lyaw = d.yaw || 0; const n = Math.max(2, d.to + 1); let q = 0; const ett = () => { q++; d.f = q % n; d.x += .085; d.lx = d.x; Lyd.fx('klikk', .5); };
+      bilde(0, 0, 1.95, 4.9, { rate: .04, tz: 1.12 }); k.mot(d); await slaa(s, 1024, 0, .1, 1.95, 4.9); await K.wait(.4); await K.prat('knadd: Stå stille. Nå skal du gå.'); await K.wait(.3); const y0 = d.yaw; d.yaw = d.lyaw = .2; await K.prat('Skal jeg stå eller gå?'); d.yaw = d.lyaw = y0; await K.prat('knadd: Begge deler. Tolv ganger i sekundet.'); await K.wait(.3); Lyd.duck && Lyd.duck(1, .1);
+      let w = 8; for (let i = 0; i < 74 && !K.skip; i++) { ett(); k.mot(d); if (w > 3) { k.rot = .03; K.wait(.1).then(() => { k.rot = 0; }); } await K.wait(Math.max(1, Math.round(w)) / 12); w = Math.max(1, w * .82); if (d.x > 2.25 && !d.hoppet) { d.hoppet = 1; k.set('knadd_glad'); K.tween(.8, t => { d.z = bz * (1 - t * t) + Math.sin(Math.min(1, t * 1.4) * Math.PI) * .35; }); } } await K.wait(.8); K.kast(bord); d.hoppet = 0;
+    },
+  ];
+  // When everything has gone wrong that could go wrong, somebody has to tidy up. The names are still going by
+  const kost = () => { const k = K.klump('#8a5a34', { pr: .8 }); k.ror([[0, 0, 0], [.02, 0, 1.5]], .045).f('#d8a84a', { ru: .95, pr: 1 }); for (let i = 0; i < 9; i++) k.ror([[(i - 4) * .03, 0, .06], [(i - 4) * .085, (i % 3 - 1) * .05, -.34]], .036); k.f('#c8443a').ror([[-.13, 0, .03], [.13, 0, .03]], .05); return k.mesh(K.dyn); };
+  const gaar = async (f, x1, fart, ting) => { const x0 = f.x, n = Math.max(1, Math.ceil(Math.abs(x1 - x0) / fart * 12)), z0 = f.z || 0; for (let i = 1; i <= n && !K.skip; i++) { f.x = lerp(x0, x1, i / n); const b = Math.abs(Math.sin(i * .52)); f.z = z0 + b * .07; f.rot = Math.sin(i * .52) * .05; if (i % 6 === 1) K.fra([f.x, f.y, .5], () => Lyd.fx('dump', .22, .1)); ting && ting(f, i); await K.wait(1 / 12); } f.z = z0; f.rot = 0; };
+  const lampe = v => { Lyd.fx('bryter', 1.1, .02); Lyd.fx('dump', .4, .03); K.dim = v; K.shake(4); };
+  const riving = async s => {
+    const d = dott(-.35, .15), [m, k] = inn(s, [['murstein', 'murstein_idle', -7, .75, .95, .9], ['skaal', 'skaal_idle', -7, -.55, .92, .9]]); K.actors.push(d); m.vis = k.vis = false; duk(s, 0); const dk = s.duk; bilde(0, .7, 1.45, 4.3, { tz: 1.02, rate: .03 }); await K.wait(1.1);
+    // the sky is rolled up
+    d.mot({ x: d.x, y: 9 }); Lyd.fx('rull', .5); await K.smooth(1.5, t => { dk.scale.z = 1 - .95 * t; dk.position.z = 1.8 + 1.66 * t; }); await K.wait(.5); K.tween(.6, t => { dk.position.z = 3.46 + t * t * 3; }).then(() => { dk.visible = false; }); d.mot({ x: d.x, y: -9 }); await K.wait(.7);
+    // Murstein takes the bench. It was the one Dott was standing in front of
+    const b = K.klump('#a8683a', { pr: 1.2 }); b.boks(0, 0, 0, 2.5, .5, .14, .05); for (const x of [-1, 1]) b.boks(x, 0, -.32, .16, .4, .55, .04); const bm = b.mesh(K.dyn), hm = (m.hel || 1.9) * m.scale; m.vis = true; const med = f => bm.position.set(f.x + .15, f.y - .1, hm + .62 + (f.z || 0)); med(m); await gaar(m, -1.5, 2.3, med); d.mot(m); await K.wait(.5); d.mot({ x: d.x, y: -9 }); d.y = .15; await K.tween(.3, t => { d.y = .15 - .75 * t; d.z = Math.sin(t * Math.PI) * .25; }); d.z = 0; Lyd.fx('steg1', .5); await gaar(m, 6.8, 2.3, med); m.vis = false; K.kast(bm); await K.wait(.4); lampe(.74); await K.wait(.7);
+    // Herr Skål sweeps. He sweeps everything
+    k.vis = true; const ks = kost(), feie = (f, i) => { ks.position.set(f.x + .62 + Math.sin(i * .5) * .22, f.y - .25, .36); ks.rotation.y = -.25 + Math.sin(i * .5) * .22; if (i % 12 === 3) K.fra([f.x, f.y, 0], () => Lyd.play('s_blasstor', { vol: .16, rate: 2.1 })); }; feie(k, 0); await gaar(k, -1.75, 1.7, feie); for (let r = 0; r < 3 && !K.skip; r++) { for (let i = 0; i < 12; i++) { feie(k, i); if (i === 6) K.tween(.3, t => { d.z = Math.sin(t * Math.PI) * .32; }).then(() => { d.z = 0; }); await K.wait(1 / 12); } d.x += .16; d.lx = d.x; } await K.wait(.5); d.mot(k); await K.wait(.8); for (let i = 0; i < 6; i++) { k.y += .28; feie(k, i); await K.wait(1 / 12); } await gaar(k, 6.8, 1.9, feie); k.vis = false; K.kast(ks); d.mot({ x: d.x, y: -9 }); await K.wait(.5); lampe(.52); await K.wait(1.0); lampe(.42); const siste = K.glod(d.x + .1, d.y - .5, 1.35, 1.5, [1, .74, .42], .24); d.tint = null; await K.wait(.6);
+    // and then there is one left
+    klipp(d.x + 1.35, d.y, 1.0, 3.0, { p: .06, tz: 1.12, rate: .04, w: 1 }); await K.wait(.6); d.set('sitt', { to: 6, loop: false }); await K.wait(1.1); d.set('sitt', { from: 7, to: 22 }); await K.until(() => K.skip || K.rullq == null || K.rullq > .925); await K.wait(.5); await K.prat('sufl: Er det flere som skal takkes?'); await K.wait(1.3); await K.dottSay('Bare gulvet.', { fig: null }); await K.wait(1.0); Lyd.fx('klem1', .35); await K.dottSay('Takk, gulv.', { fig: null }); await K.wait(1.1); Lyd.fx('bryter', 1.1, .02); siste.removeFromParent(); K.fade = 1; await K.wait(.5);
+  };
+  // How much is left of the show, in seconds. The names walk so that they and the show get to the end together
+  let igjen = () => 116, TID = 14.5, RIV = 34; K.bomtakt = () => { let v = 1 / 130; igjen = () => TAKE.length * TID + RIV + 9; return q => { const m = clamp((1 - q) / Math.max(1.2, igjen()), 1 / 400, 1 / 88); v += (m - v) * .06; return v; }; };
+  K.bommene = async function () {
+    const sp = document.getElementById('spill'), d = K.dott; let i = 0, s0 = {}; try {
+      sp.classList.add('bom'); K.fade = 1; const s = s0 = await K.shot('opptak', { clips: ['tut_idle', 'tut_snakk', 'tut_lytt', 'kj_rull', 'arne_vat', 'arne_vat_snakk', 'arne_vat_lytt', 'sno_idle', 'sno_snakk', 'skaal_idle', 'skaal_snakk', 'kvist_idle', 'kvist_snakk', 'kvast_idle', 'kvast_snakk', 'glasurk_idle', 'glasurk_snakk', 'knott2', 'knadd_idle', 'knadd_snakk', 'knadd_glad', 'talk', 'show', 'scared', 'walkR', 'sitt', 'murstein_idle'].filter(n => K.man.fig[n]) }); s.folk = {};
+      const v = K.klump('#3a1420', { pr: 1.4, ru: .95 }); for (let i = 0; i < 13; i++) v.ror([[3.35 + i * .36, .06 * (i % 2), 4.6], [3.38 + i * .36, .05 * ((i + 1) % 2), 2.2], [3.33 + i * .36, .06 * (i % 2), -.02]], .21); const vm = v.mesh(K.dyn); vm.position.set(0, .95, 0);  // a dark curtain for the names to walk past
+      const u = K.u, lys = () => { u.uA.value.multiplyScalar(1.7); u.uKc.value.multiplyScalar(1.25); u.uFc.value.multiplyScalar(1.3); }; lys();
+      for (const f of [...TAKE, riving]) { if (K.skip) break; const t0 = K.tick, n = i, L = f === riving ? RIV : TID; igjen = () => Math.max(1.5, L - (K.tick - t0) / 12) + (n < TAKE.length ? (TAKE.length - 1 - n) * TID + RIV : 0); K.fade = 1; const p = f(s); await K.wait(1 / 12); K.fade = 0; await p; i++; }
+    } catch (e) { console.error('bom', i, e); } finally { igjen = () => 0; K.dim = 1; if (s0.duk) s0.duk.visible = true; sp.classList.remove('bom'); K.fade = 1; d.vis = true; d.stiv = 0; d.scale = 1; d.stepn = 1; d.stand(); }
+  };
+  K.BOM = TAKE;
+})();
