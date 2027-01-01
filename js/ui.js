@@ -46,7 +46,7 @@ const UI = K.ui = {
   // Small buttons that belong to the puzzle on the table: [['Angre', fn], ...], and a line saying how far along we are.
   verkt(list, lapp) { const e = $('verkt'); e.textContent = ''; e.hidden = !list; if (!list) return; if (lapp) { const q = document.createElement('span'); q.textContent = lapp; e.append(q); } for (const [t, fn] of list) { const b = document.createElement('button'); b.className = 'leire to'; b.textContent = t; b.onclick = ev => { ev.stopPropagation(); Lyd.wake(); K.sistInn = K.tick; if (UI.tap() || K.busy) return; Lyd.fx('klikk'); fn(); }; e.append(b); } },
   // What is on screen besides the picture.
-  mode(m) { this.m = m; const g = m === 'spill' || m === 'naer'; $('bmeny').hidden = !g; $('bhint').hidden = !g; $('ting').hidden = !g || (m === 'naer' && !(K.near && K.near.ting)); $('ting').classList.toggle('side', m === 'naer'); $('btilbake').hidden = m !== 'naer'; $('bhopp').hidden = m !== 'film'; $('start').hidden = m !== 'tittel'; if (!g) $('knott').classList.remove('paa'); },
+  mode(m) { this.m = m; const g = m === 'spill' || m === 'naer'; $('bmeny').hidden = !g; $('bhint').hidden = !g; $('ting').hidden = !g || (m === 'naer' && !(K.near && K.near.ting)); $('ting').classList.toggle('side', m === 'naer'); $('btilbake').hidden = m !== 'naer'; $('bhopp').hidden = m !== 'film' || !K.inCut; $('start').hidden = m !== 'tittel'; if (!g) $('knott').classList.remove('paa'); },
 };
 K.say = UI.say.bind(UI);
 let dv = 0; K.dottSay = (t, o = {}) => K.say('Dott', o.v || 'd_s' + (dv++ % 3), t, { anim: o.anim === undefined ? K.gest(t) : o.anim, fig: K.dott, ...o, ...(K.near && K.near.B && K.near.B.vf && K.near.B.vf.dott ? { fig: K.near.B.vf.dott } : {}) });
@@ -62,7 +62,7 @@ const ok = d => d && typeof d === 'object' && typeof d.sc === 'string' && Array.
 K.useSave = function (d) { S.sc = d.sc; S.fl = { ...d.fl }; S.tid = +d.tid || 0; S.seed = d.seed || S.seed; S.g = d.g && typeof d.g === 'object' ? { ...d.g } : {}; S.inv = d.inv.filter(t => TING[t]); S.kn = d.kn.filter(Number.isInteger); S.at = d.at || 0; S.p = Array.isArray(d.p) ? d.p : null; S.pf = d.pf || S.pf; for (const k of ['kl', 'klg', 'klt', 'pa', 'sett']) { delete S[k]; if (d[k] != null && typeof d[k] === (k === 'kl' || k === 'klg' ? 'number' : 'object')) S[k] = d[k]; } mend(); UI.inv(); };
 // A game closed in the middle of a scene must never lose a thing the player has earned.
 const mend = () => { K.mend && K.mend(); const f = S.fl; if (f.slutt || f.del2) return; const has = (t, on) => { if (on && !S.inv.includes(t)) S.inv.push(t); }; if (f.dor) f.apen = 1; if (f.kor >= 3 && !f.sang) f.kor = 2; has('kule', f.kule && !f.apen); has('note', f.sang && !f.s_note); has('maane', f.fjes && !f.s_maane); has('oye', f.segl && !f.s_oye); if (f.s_note && f.s_maane && f.s_oye) f.taarn = 1; has('tommel', f.kuppel); };
-K.newGame = function () { S.sc = 'rom'; S.p = null; S.fl = {}; S.inv = []; S.tid = 0; S.g = {}; for (const k of ['kl', 'klg', 'klt', 'pa', 'sett']) delete S[k]; S.seed = 1 + Math.floor(Math.random() * 1e6); if (S.kn.length >= K.KNOTT.length) S.kn = []; UI.inv(); K.save(); };
+K.newGame = function () { K.filmslutt && K.filmslutt(); S.sc = 'rom'; S.p = null; S.fl = {}; S.inv = []; S.tid = 0; S.g = {}; for (const k of ['kl', 'klg', 'klt', 'pa', 'sett']) delete S[k]; S.seed = 1 + Math.floor(Math.random() * 1e6); if (S.kn.length >= K.KNOTT.length) S.kn = []; UI.inv(); K.save(); };
 // The same save on every device the player is signed in on, where the page is allowed to keep one.
 K.initCloud = async function () {
   try {

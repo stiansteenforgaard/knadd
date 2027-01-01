@@ -14,7 +14,7 @@ SC.tron = {
     const d = K.dott, k = s.kj; if (from === 'frimerke') { await SC.tron.k('k_s3', 'Ombestemt deg? Da må jeg flate deg på vanlig måte.'); SC.tron.loop(s); return; }
     await d.walk(-5.9, -.4); if (S.fl.flat) return;
     if (!S.fl.kjhei) {
-      S.fl.kjhei = 1; await K.film(() => SC.tron.entre(s), true); Lyd.music('tron', { fade: 1.5 }); K.focus([(k.x + d.x) / 2 - .4, 0, 1.7], 1.05); await nei('Jeg er Dott. Jeg skal bare hente en tommel.', 'd_hei'); K.focus(k, 1.15); await SC.tron.k('k_s1', 'Tommelen er min. Uten den blir Knadd liggende der han ligger, flat og fin.'); await SC.tron.k('k_s0', 'Rør du den, så ruller jeg over deg. Jeg er ganske flink til det.'); K.unfocus();
+      S.fl.kjhei = 1; await K.film(async () => { await SC.tron.entre(s); Lyd.music('tron', { fade: 1.5 }); K.focus([(k.x + d.x) / 2 - .4, 0, 1.7], 1.05); await nei('Jeg er Dott. Jeg skal bare hente en tommel.', 'd_hei'); K.focus(k, 1.15); await SC.tron.k('k_s1', 'Tommelen er min. Uten den blir Knadd liggende der han ligger, flat og fin.'); await SC.tron.k('k_s0', 'Rør du den, så ruller jeg over deg. Jeg er ganske flink til det.'); }); K.unfocus(); K.save();
     }
     SC.tron.loop(s);
   },

@@ -3,7 +3,7 @@
 (function () {
   const lag = (t, a = {}, ...b) => { const e = document.createElement(t); for (const k in a) k === 'on' ? e.onclick = a[k] : k in e ? e[k] = a[k] : e.setAttribute(k, a[k]); e.append(...b); return e; };
   const hoved = $('mhoved'), ark = hoved.parentNode, side = lag('div', { id: 'mapp', hidden: true }); ark.append(side);
-  const strek = lag('i'), linje = lag('p', { textContent: 'Spillet kan ligge på enheten. Da virker det uten nett, på fly og på hytta.' }), last = lag('button', { className: 'leire to', textContent: 'Last ned alt (210 MB)' });
+  const strek = lag('i'), linje = lag('p', { textContent: 'Spillet kan ligge på enheten. Da virker det uten nett, på fly og på hytta.' }), last = lag('button', { className: 'leire to', textContent: 'Last ned alt (237 MB)' });
   const felt = lag('textarea', { rows: 3, spellcheck: false, hidden: true, 'aria-label': 'Lagringskode' }); felt.style.cssText = 'width:100%;font:inherit;font-size:.8em;border-radius:.6em;border:0;padding:.5em;box-sizing:border-box;user-select:text;-webkit-user-select:text'; const svar = lag('p', { textContent: 'Det du har spilt, kan flyttes til en annen enhet med en kode.' });
   const kode = () => btoa(unescape(encodeURIComponent(JSON.stringify(K.readSave() || S)))), les = t => JSON.parse(decodeURIComponent(escape(atob(t.replace(/\s/g, '')))));
   const ut = lag('button', { className: 'leire to', textContent: 'Hent kode', on: async () => { K.scene && K.mode && K.save(); felt.hidden = false; felt.value = kode(); felt.select(); try { await navigator.clipboard.writeText(felt.value); svar.textContent = 'Koden er kopiert. Lim den inn i spillet på den andre enheten.'; } catch (e) { svar.textContent = 'Kopier koden herfra, og lim den inn i spillet på den andre enheten.'; } } });

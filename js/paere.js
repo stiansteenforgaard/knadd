@@ -8,7 +8,7 @@ const KLF = 8, KLMIN = .60, GJEST_KL = 20; // full, smallest size, and how few p
 const kl = () => S.kl == null ? KLF : S.kl, kld = () => clamp(kl() / KLF, 0, 1);
 K.leirk = 1; K.klyper = () => S.klg || 0;
 K.leirmal = () => { const s = K.scene; return !s || UI.m === 'tittel' || /^(tittel|film\d|slutt|paerehus)$/.test(s.name) ? 1 : lerp(KLMIN, 1, kld()); };
-K.skritt = () => lerp(.72, 1, kld()); K.lyst = () => lerp(1.30, 1, kld());
+K.skritt = () => lerp(.72, 1, kld()); K.lyst = () => lerp(1.06, 1, kld());
 let krympN = 0, puls = 0;
 // He grows by being curious. A little for each new thing he looks at, and a lot for a knøtt.
 K.leir = function (n) { if (kl() >= KLF) return; const a = Math.floor(kl() + .001); S.kl = Math.min(KLF, kl() + n); const b = Math.floor(S.kl + .001); if (b > a) { puls = 7; Lyd.fx('klem' + b % 3, .7); Lyd.fx('pop', .35); const vn = S.fl.voksn || 0; if (vn < PSI.voks.length) { const t = PSI.voks[vn]; S.fl.voksn = vn + 1; K.until(() => !K.busy && !UI.line && !K.near, 12 * 40).then(() => { if (!K.busy && !UI.line && K.mode === 'gaa') K.run(() => K.dottSay(t)); }); } K.save(); } };
@@ -85,7 +85,7 @@ const velgHvem = async n => {
   } catch (e) { console.error(e); } finally { PE.opptatt = false; priser(); }
 };
 const tomt1 = c => { const e = PE.ark; e.textContent = ''; e.className = 'svar ' + c; return e; };
-const gloSvar = async (q, p) => { psak(q.gid).glo = 1; await tal(p ? nestePsi('glo_inn') : PSI.gratis[0]); if (!aapen) return; const e = tomt1('rim'); for (const l of q.glo.split('\n')) lagE('p', '', e, l); Lyd.fx('ping' + (q.glo.length % 8), .35); await tal('glo: ' + q.glo.replace('\n', ' '), { blir: 2 }); };
+const gloSvar = async (q, p) => { psak(q.gid).glo = 1; await tal(p ? nestePsi('glo_inn') : PSI.gratis[0]); if (!aapen) return; const e = tomt1('rim'); for (const l of q.glo.split('\n')) lagE('p', '', e, l); Lyd.fx('ping' + (q.glo.length % 8), .35); document.body.classList.add('rimer'); try { await tal('glo: ' + q.glo.replace('\n', ' '), { blir: 2 }); } finally { document.body.classList.remove('rimer'); } };
 // The first of the three is the true one. They come in an order of their own, and his nose moves when he should have kept quiet.
 const skroneSvar = async (q, p) => { psak(q.sid).skrone = 1; await tal(p ? nestePsi('skrone_inn') : PSI.gratis[2]); if (!aapen) return; const o = stokk([0, 1, 2], rng(S.seed + parseInt(fnv(q.sid), 36) % 9973)), e = tomt1('lapper'); for (const i of o) { if (!aapen) return; const b = lagE('button', 'lapp', e, q.skr[i]); b.onclick = ev => { ev.stopPropagation(); if (UI.tap() || PE.opptatt) return; [...e.children].forEach(x => x.classList.toggle('valgt', x === b)); PE.opptatt = true; Lyd.fx('papir', .5); tal(nestePsi('tror')).finally(() => { PE.opptatt = false; }); }; Lyd.fx('papir', .5); await tal('skrone: ' + q.skr[i], { nese: i > 0 }); } };
 

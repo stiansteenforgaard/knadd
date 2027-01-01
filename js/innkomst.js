@@ -170,7 +170,7 @@
     await K.smooth(2.6, t => { const u = t * 2.6; f.z = f0 + .62 - .34 * Math.exp(-u * 1.3) * Math.cos(u * 7) + .035 * Math.sin(u * 5); f.rotz = 0; f.rot = .10 * Math.exp(-u * .5) * Math.sin(u * 6); v.scale.setScalar(1 - .03 * Math.sin(u * 14) * Math.exp(-u)); if (u > 1.5 && !st) { st = 1; f.yaw = f.lyaw = K.kamyaw(); } }); f.rot = 0;
     Lyd.fx('hopp', .4); await K.smooth(.5, t => { f.x = lerp(bx, x0, t); f.y = lerp(by, y0, t); f.z = lerp(f0 + .62, f0, t) + Math.sin(t * Math.PI) * .9; }); f.x = x0; f.y = y0; f.z = f0; f.laas = 0; Lyd.fx('steg1', .5); await K.wait(.35); await K.smooth(.5, t => { bo.position.x = bx + 0 * t; bo.position.z = z0 - 1.0 * t * t; }); K.kast(bo);
   };
-  K.GJOR = { 'laan: Velkommen til Lånekontoret. Jeg heter Lånesen. Navn? Ærend? Klebrige fingre?': () => K.stempelnese(), 'kork: Hvis du faller uti, så hold i meg.': () => K.korkbotte() };
+  K.GJOR = { 'laan: Klebrige fingre?': () => K.klebrig(), 'laan: Mor Mose. Hun har aldri klart å si nei.': () => K.stempeltomt(), 'laan: Det ligger i Krokveien, og der er det mørkt. Lykta mi står i skapet, og skapet åpner seg for den som vet hvor sent det er.': () => K.skapbilde(), 'kork: Hvis du faller uti, så hold i meg.': () => K.korkbotte() };
   K.nesepkt = d => { const a = d.yaw || 0, r = .52 * d.scale; return [d.x + Math.sin(a) * r, d.y - Math.cos(a) * r, d.z + 1.82 * d.scale]; };
   topp.hei = null; const ank = topp.arrive; topp.arrive = async function (s, from) {
     if (S.fl.h_topp) return ank && ank(s, from); S.fl.h_topp = 1; await K.wait(.3); await K.prat('jokul: Og.', 'Unnskyld?'); await K.snoenese(); await K.prat('jokul: Så.', 'Skal jeg komme tilbake i morgen?', 'jokul: Nei.', 'Det siste gikk fort.', 'jokul: Brr.'); if (ank) await ank(s, from);

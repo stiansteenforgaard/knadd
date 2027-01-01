@@ -7,7 +7,7 @@ FARGE['Stemmen i røret'] = '#ffc9a0'; FARGE['Berit'] = '#ffe58a';
   const TLF = {
     krok: { p: [-2.5, -1.7], c: '#d8402e', si: 'En telefon med bein. Den må ha gått hjemmefra.' },
     bunn: { p: [-3.3, -1.6], c: '#f2703a', si: 'Den ringer under vann. Da er det vel viktig.' },
-    tak: { p: [-1.6, -.9], c: '#e8862a', si: 'En telefon på et tak. Den har sikkert klatret etter dekning.' },
+    tak: { p: [2.0, -1.2], c: '#e8862a', si: 'En telefon på et tak. Den har sikkert klatret etter dekning.' },
     vidde: { p: [-5.0, -1.9], c: '#d8402e', si: 'Midt på vidda. Så langt har ingen gått for å slå feil nummer.' },
     rot: { p: [2.2, -1.5], c: '#8a5ac8', si: 'Her er det røtter overalt. En av dem er en ledning.' },
     kulisse: { p: [-.9, -1.5], c: '#f0c22e', si: 'En telefon til. Denne er gul.' },

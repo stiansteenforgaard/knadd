@@ -110,8 +110,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 #valg.stov .leire::after{content:'';position:absolute;inset:-.12em -.1em auto;height:.75em;border-radius:1em 1.2em .5em .6em;background:radial-gradient(circle at 12% 60%,#9b958c 0 .34em,transparent .36em),radial-gradient(circle at 34% 40%,#a8a299 0 .42em,transparent .44em),radial-gradient(circle at 60% 55%,#969087 0 .38em,transparent .4em),radial-gradient(circle at 84% 45%,#a39d94 0 .4em,transparent .42em)}
 
 /* the words that are sung, and the clay ball that jumps on them */
-#vers{position:absolute;left:0;right:0;margin-inline:auto;width:fit-content;bottom:calc(var(--sb2) + .5em);max-width:92%;text-align:center;font-weight:800;font-size:1.55em;line-height:1.35;background:rgba(34,12,30,.80);border-radius:1em 1.2em .9em 1.15em;padding:.75em 1em .35em;pointer-events:none;opacity:0;visibility:hidden}
-#vers.paa{opacity:1;visibility:visible}#vers p{margin:0;white-space:nowrap}#vers p+p{padding-top:.26em}#vers p span{display:inline-block}#vers b{font-weight:800;color:#f3e6d0}#vers b.sagt{color:#c9b6a2}#vers b.naa{color:#ffc53d}
+#vers{position:absolute;left:0;right:0;margin-inline:auto;width:fit-content;bottom:calc(var(--sb2) + .5em);max-width:92%;text-align:center;font-weight:800;font-size:1.36em;line-height:1.35;background:rgba(34,12,30,.80);border-radius:1em 1.2em .9em 1.15em;padding:.75em 1em .35em;pointer-events:none;opacity:0;visibility:hidden}
+#vers.paa{opacity:1;visibility:visible}#vers.oppe{bottom:auto;top:calc(var(--st2) + .55em)}#vers p{margin:0;white-space:nowrap}#vers p+p{padding-top:.26em}#vers p span{display:inline-block}#vers b{font-weight:800;color:#f3e6d0}#vers b.sagt{color:#c9b6a2}#vers b.naa{color:#ffc53d}
 #vers i{position:absolute;left:-.36em;top:-.5em;width:.72em;height:.72em;border-radius:52% 48% 50% 50%/55% 52% 48% 45%;background:radial-gradient(circle at 34% 30%,#ff9d7a 0 18%,#f0603c 45%,#b83a20);transform-origin:50% 100%}
 @media (max-height:460px){#vers{font-size:1.2em;padding:.65em .9em .3em}}
 
@@ -195,3 +195,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 #tekst.venter::after{content:'';position:absolute;right:.7em;bottom:.5em;width:.62em;height:.62em;border-radius:52% 48% 50% 50%;background:var(--gul);animation:puls 1.2s steps(6) infinite}
 /* a phone on its side: the last words and the button share a line, so the pictures get the room */
 @media (max-height:460px) and (orientation:landscape){#instruks{grid-template-rows:auto 1fr auto;grid-template-columns:1fr auto;gap:.45em 1em;padding-top:calc(var(--st2) + .4em);padding-bottom:calc(var(--sb2) + .5em)}#instruks h1{grid-column:1/3;font-size:1.45em}#instruks .kort{grid-column:1/3;width:100%;gap:.5em .6em}#instruks .kort p{font-size:14.5px;line-height:1.14;padding:.3em .5em .42em}#instruks .smaa{align-self:center;text-align:left;justify-self:start}#instruks .leire{align-self:center}}
+.rimer #tekst{opacity:0}
+#borte{position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4em;padding:1.5em;text-align:center;background:#160a13;color:#fff3dc}
+#borte[hidden]{display:none}
+#borte p{margin:0;max-width:22em;font-size:clamp(18px,2.6vmin,26px);line-height:1.4}
